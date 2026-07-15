@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RENOSYリアル収支ファクトブック 企画イメージ</title>
+  <style>
+    :root {
+      --blue: #0866ff;
+      --ink: #171411;
+      --muted: #6e6259;
+      --paper: #fff8e9;
+      --paper-strong: #fff0c9;
+      --orange: #f28a22;
+      --orange-dark: #d86616;
+      --red: #d63d2e;
+      --green: #34a853;
+      --line: #e8c18f;
+      --shadow: 0 28px 80px rgba(57, 34, 10, .18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 180, 79, .36), transparent 32rem),
+        linear-gradient(135deg, #fffaf0 0%, #fff3d7 42%, #f8efe3 100%);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 460px;
+      gap: 48px;
+      align-items: center;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 72px 28px 56px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 28px 28px auto auto;
+      width: 160px;
+      height: 48px;
+      background: var(--blue);
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+      opacity: .95;
+      z-index: 0;
+    }
+
+    .logo {
+      position: absolute;
+      top: 42px;
+      right: 52px;
+      color: var(--blue);
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      z-index: 4;
+    }
+
+    .hero > div:not(.logo),
+    .sealed-book {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 14px;
+      border: 2px solid var(--orange);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--orange-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      max-width: 800px;
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 1.03;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      font-size: 18px;
+      line-height: 1.9;
+      color: #43382d;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, .12);
+    }
+
+    .button.secondary {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .sealed-book {
+      position: relative;
+      min-height: 520px;
+      padding: 22px;
+      border: 3px solid var(--orange);
+      border-radius: 18px 18px 48px 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .28)),
+        var(--paper);
+      box-shadow: var(--shadow);
+      transform: rotate(1.4deg);
+      z-index: 2;
+    }
+
+    .sealed-book::before {
+      content: "LINE限定";
+      position: absolute;
+      top: -22px;
+      left: 24px;
+      padding: 12px 34px 14px 18px;
+      border-radius: 14px 18px 0 0;
+      background: var(--orange);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 950;
+      clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%);
+    }
+
+    .book-cover {
+      height: 100%;
+      padding: 72px 24px 24px;
+      border: 2px dashed rgba(216, 102, 22, .45);
+      border-radius: 12px 12px 36px 12px;
+    }
+
+    .stamp {
+      display: grid;
+      place-items: center;
+      width: 162px;
+      height: 162px;
+      margin-left: auto;
+      border-radius: 50%;
+      color: #fff;
+      background: repeating-conic-gradient(from 0deg, #cf2d2a 0 7deg, #b92424 7deg 14deg);
+      text-align: center;
+      font-weight: 950;
+      line-height: 1.22;
+      transform: rotate(-7deg);
+    }
+
+    .stamp strong {
+      display: block;
+      color: #ffe46f;
+      font-size: 32px;
+    }
+
+    .cover-title {
+      margin: 32px 0 8px;
+      font-size: 44px;
+      line-height: 1.12;
+      font-weight: 950;
+    }
+
+    .cover-sub {
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.7;
+    }
+
+    .mini-files {
+      display: grid;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .mini-file {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(242, 138, 34, .45);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .72);
+      font-weight: 900;
+    }
+
+    .mini-file span:last-child {
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    .section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 56px 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+      border-bottom: 4px solid rgba(242, 138, 34, .35);
+      padding-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.15;
+      font-weight: 950;
+    }
+
+    .section-note {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .principle {
+      position: relative;
+      min-height: 190px;
+      padding: 22px;
+      border: 2px solid rgba(23, 20, 17, .12);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .78);
+      box-shadow: 0 14px 44px rgba(57, 34, 10, .09);
+    }
+
+    .principle b {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .number {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      color: rgba(242, 138, 34, .24);
+      font-size: 58px;
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .attribute-band {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+      padding: 24px;
+      border: 3px solid var(--orange);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .attribute-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .attribute-list li {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--paper);
+      font-weight: 850;
+    }
+
+    .why-box {
+      padding: 24px;
+      border-radius: 18px;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .why-box h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+    }
+
+    .why-box p {
+      margin: 0;
+      line-height: 1.9;
+      font-weight: 800;
+    }
+
+    .book-page {
+      position: relative;
+      margin: 36px 0 48px;
+      border: 3px solid var(--orange);
+      border-radius: 18px 18px 44px 18px;
+      background:
+        linear-gradient(90deg, rgba(255, 243, 210, .95), rgba(255, 255, 255, .96)),
+        var(--paper);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .book-page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      background: linear-gradient(90deg, var(--orange), #ffb34b);
+      z-index: 0;
+    }
+
+    .file-tab {
+      position: absolute;
+      top: 0;
+      left: 0;
+      min-width: 150px;
+      padding: 16px 36px 16px 20px;
+      color: #fff;
+      background: var(--orange-dark);
+      font-size: 22px;
+      font-weight: 950;
+      clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%);
+      z-index: 2;
+    }
+
+    .book-content {
+      position: relative;
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr) 310px;
+      gap: 24px;
+      padding: 104px 30px 30px;
+      z-index: 1;
+    }
+
+    .profile {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .82);
+      border: 2px solid rgba(242, 138, 34, .32);
+    }
+
+    .avatar-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 72px;
+      height: 72px;
+      border: 3px solid var(--orange);
+      border-radius: 50%;
+      background: #ffe3b9;
+      color: #5e3520;
+      font-size: 32px;
+      font-weight: 950;
+    }
+
+    .owner-name {
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .owner-name small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .profile dl {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px 10px;
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .profile dt {
+      color: var(--muted);
+    }
+
+    .profile dd {
+      margin: 0;
+    }
+
+    .story h3 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.18;
+      font-weight: 950;
+    }
+
+    .lead-line {
+      display: inline;
+      background: linear-gradient(transparent 58%, rgba(255, 196, 83, .75) 58%);
+    }
+
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .fact {
+      min-height: 94px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #fff;
+      border: 2px solid rgba(23, 20, 17, .08);
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .fact strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--red);
+      font-size: 24px;
+      line-height: 1.1;
+      font-weight: 950;
+    }
+
+    .comment {
+      position: relative;
+      margin-top: 16px;
+      padding: 18px 18px 18px 22px;
+      border-left: 7px solid var(--orange);
+      background: rgba(255, 255, 255, .72);
+      border-radius: 0 16px 16px 0;
+      font-weight: 900;
+      line-height: 1.8;
+    }
+
+    .side-card {
+      align-self: stretch;
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff;
+      border: 2px solid rgba(242, 138, 34, .36);
+    }
+
+    .side-card h4 {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .chart {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .bar {
+      position: relative;
+      height: 22px;
+      border-radius: 999px;
+      background: #f1e4d3;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #70c67c, var(--green));
+    }
+
+    .side-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      font-weight: 800;
+    }
+
+    .big-badge {
+      position: absolute;
+      top: 28px;
+      right: 34px;
+      display: grid;
+      place-items: center;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 8deg, #d62f2a 0 7deg, #ba2522 7deg 14deg);
+      color: #fff;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.25;
+      font-weight: 950;
+      z-index: 2;
+      transform: rotate(7deg);
+    }
+
+    .big-badge strong {
+      display: block;
+      color: #ffe35e;
+      font-size: 30px;
+    }
+
+    .benefit-map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .benefit {
+      padding: 18px 14px;
+      border-radius: 16px;
+      background: #fff;
+      border: 2px solid rgba(242, 138, 34, .34);
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(57, 34, 10, .08);
+    }
+
+    .benefit span {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--paper-strong);
+      font-size: 22px;
+    }
+
+    .note-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .72);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      font-weight: 700;
+    }
+
+    .footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 28px 56px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1080px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .sealed-book {
+        max-width: 620px;
+        margin: 0 auto;
+      }
+
+      .grid-3,
+      .attribute-band,
+      .book-content {
+        grid-template-columns: 1fr;
+      }
+
+      .benefit-map {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .big-badge {
+        position: static;
+        margin: -72px 24px 0 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      .section,
+      .footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .logo,
+      .hero::before {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 36px;
+      }
+
+      .hero-actions,
+      .section-head {
+        display: block;
+      }
+
+      .button {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .attribute-list,
+      .fact-strip,
+      .benefit-map {
+        grid-template-columns: 1fr;
+      }
+
+      .book-content {
+        padding: 100px 18px 18px;
+      }
+
+      .file-tab {
+        min-width: 118px;
+        font-size: 18px;
+      }
+
+      .profile dl {
+        grid-template-columns: 84px 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .button,
+      .hero-actions {
+        display: none;
+      }
+
+      .book-page,
+      .sealed-book,
+      .principle,
+      .attribute-band {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" id="top">
+      <div class="logo">RENOSY</div>
+      <div>
+        <div class="eyebrow">LINE登録特典 企画イメージ</div>
+        <h1>リアル収支<br>ファクトブック</h1>
+        <p class="hero-copy">
+          NISA・株・投資信託の次を探しているYouTube視聴者に向けて、
+          「実際どうなのか」が一目でわかる袋とじ風のオーナー実例ブックを作る。
+          仕組み説明の前に、数字・属性・実感で「見てみたい」を作るページ案。
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#examples">ファクトページを見る</a>
+          <a class="button secondary" href="#concept">構成方針を見る</a>
+        </div>
+      </div>
+
+      <aside class="sealed-book" aria-label="ファクトブック表紙イメージ">
+        <div class="book-cover">
+          <div class="stamp">登録者限定<strong>実例</strong>公開</div>
+          <div class="cover-title">Owner File<br>Collection</div>
+          <p class="cover-sub">
+            1ページ1オーナー、1ページ1メッセージ。売却益、家賃収入、税金面、団信、少額開始を
+            それぞれ別のファクトとして見せる。
+          </p>
+          <div class="mini-files">
+            <div class="mini-file"><span>File 01 売却益・含み益</span><span>+500万円</span></div>
+            <div class="mini-file"><span>File 02 家賃収入</span><span>月9.8万円</span></div>
+            <div class="mini-file"><span>File 03 税金面</span><span>還付金</span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="concept">
+      <div class="section-head">
+        <h2>ファクトブックで伝えること</h2>
+        <p class="section-note">
+          不動産投資に強い興味がある人ではなく、次の資産形成の選択肢を探している人が、
+          LINE登録してでも見たくなる「リアルな中身」にする。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="principle">
+          <span class="number">01</span>
+          <b>1ページ1ベネフィット</b>
+          <p>1人のオーナーに全要素を詰め込まず、売却益・家賃収入・税金面など、ページごとに伝える価値を絞る。</p>
+        </article>
+        <article class="principle">
+          <span class="number">02</span>
+          <b>数字を大きく見せる</b>
+          <p>「月いくら」「何年でいくら」「還付金いくら」のように、視聴者が一瞬で理解できる数字を主役にする。</p>
+        </article>
+        <article class="principle">
+          <span class="number">03</span>
+          <b>袋とじ感で特別に見せる</b>
+          <p>白い説明資料ではなく、LINE登録者だけが見られるオーナーファイル風にして、受け取る理由を作る。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="attribute-band">
+        <div>
+          <h2>必ず入れる属性情報</h2>
+          <ul class="attribute-list">
+            <li>年代</li>
+            <li>職業</li>
+            <li>年収帯</li>
+            <li>家族構成</li>
+            <li>購入時期</li>
+            <li>購入物件数</li>
+            <li>購入エリア</li>
+            <li>投資開始時の自己資金</li>
+            <li>始めた目的</li>
+          </ul>
+        </div>
+        <div class="why-box">
+          <h3>なぜ属性を入れるか</h3>
+          <p>
+            読者が「自分に近い人の事例だ」と感じられるほど、ファクトは自分ごと化しやすい。
+            年代・職業・家族構成・自己資金を見せることで、「不動産投資は自分にも関係あるのか」を判断しやすくする。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>使う見出しテーマ</h2>
+        <p class="section-note">以下の5テーマを、ファクトブックの主要な入口にする。</p>
+      </div>
+      <div class="benefit-map">
+        <div class="benefit"><span>↗</span>売却益・含み益</div>
+        <div class="benefit"><span>¥</span>家賃収入</div>
+        <div class="benefit"><span>税</span>税金面の影響</div>
+        <div class="benefit"><span>守</span>団信による保険代わり</div>
+        <div class="benefit"><span>少</span>少額から開始</div>
+      </div>
+    </section>
+
+    <section class="section" id="examples">
+      <div class="section-head">
+        <h2>作成事例イメージ</h2>
+        <p class="section-note">
+          以下はページトーン確認用の仮データ。実制作ではRENOSYオーナーの実績確認済みデータに差し替える。
+        </p>
+      </div>
+
+      <article class="book-page">
+        <div class="file-tab">File 01</div>
+        <div class="big-badge">購入から5年<strong>+500万円</strong>評価額UP</div>
+        <div class="book-content">
+          <aside class="profile">
+            <div class="avatar-row">
+              <div class="avatar">A</div>
+              <div class="owner-name">Aさん<small>40代 / IT企業勤務</small></div>
+            </div>
+            <dl>
+              <dt>年収帯</dt><dd>900万円台</dd>
+              <dt>家族構成</dt><dd>既婚・子ども1人</dd>
+              <dt>購入時期</dt><dd>2019年</dd>
+              <dt>物件数</dt><dd>区分1件</dd>
+              <dt>エリア</dt><dd>東京都</dd>
+              <dt>自己資金</dt><dd>約30万円</dd>
+              <dt>目的</dt><dd>NISA以外の資産形成</dd>
+            </dl>
+          </aside>
+          <div class="story">
+            <h3><span class="lead-line">NISA以外の資産として、評価額の伸びを実感。</span></h3>
+            <div class="fact-strip">
+              <div class="fact"><span>購入時価格</span><strong>2,900万円</strong></div>
+              <div class="fact"><span>現在評価額</span><strong>3,400万円</strong></div>
+              <div class="fact"><span>差額</span><strong>+500万円</strong></div>
+            </div>
+            <p class="comment">
+              株だけだと値動きが気になっていた。現物資産として不動産を持つことで、資産形成の選択肢が増えた感覚がある。
+            </p>
+          </div>
+          <aside class="side-card">
+            <h4>評価額の変化</h4>
+            <div class="chart">
+              <div>購入時<div class="bar"><i style="width: 70%"></i></div></div>
+              <div>現在<div class="bar"><i style="width: 88%"></i></div></div>
+            </div>
+            <p class="side-note">売却益・含み益は、実績として出せる事例のみ掲載する。</p>
+          </aside>
+        </div>
+      </article>
+
+      <article class="book-page">
+        <div class="file-tab">File 02</div>
+        <div class="big-badge">毎月<strong>9.8万円</strong>家賃収入</div>
+        <div class="book-content">
+          <aside class="profile">
+            <div class="avatar-row">
+              <div class="avatar">B</div>
+              <div class="owner-name">Bさん<small>30代 / メーカー勤務</small></div>
+            </div>
+            <dl>
+              <dt>年収帯</dt><dd>800万円台</dd>
+              <dt>家族構成</dt><dd>独身</dd>
+              <dt>購入時期</dt><dd>2021年</dd>
+              <dt>物件数</dt><dd>区分1件</dd>
+              <dt>エリア</dt><dd>大阪府</dd>
+              <dt>自己資金</dt><dd>約20万円</dd>
+              <dt>目的</dt><dd>給与以外の収入源</dd>
+            </dl>
+          </aside>
+          <div class="story">
+            <h3><span class="lead-line">毎月の家賃収入が入る資産を持つ。</span></h3>
+            <div class="fact-strip">
+              <div class="fact"><span>月間家賃収入</span><strong>9.8万円</strong></div>
+              <div class="fact"><span>年間家賃収入</span><strong>117.6万円</strong></div>
+              <div class="fact"><span>入居状況</span><strong>継続入居</strong></div>
+            </div>
+            <p class="comment">
+              配当株のように、毎月お金を生む資産を持てる点に魅力を感じた。実際の収支もあわせて確認できると安心できた。
+            </p>
+          </div>
+          <aside class="side-card">
+            <h4>家賃収入の見せ方</h4>
+            <div class="chart">
+              <div>月間<div class="bar"><i style="width: 62%"></i></div></div>
+              <div>年間<div class="bar"><i style="width: 82%"></i></div></div>
+            </div>
+            <p class="side-note">家賃収入は大きく見せ、ローン返済・管理費などの補足も併記する。</p>
+          </aside>
+        </div>
+      </article>
+
+      <article class="book-page">
+        <div class="file-tab">File 03</div>
+        <div class="big-badge">確定申告後<strong>還付金</strong>あり</div>
+        <div class="book-content">
+          <aside class="profile">
+            <div class="avatar-row">
+              <div class="avatar">C</div>
+              <div class="owner-name">Cさん<small>40代 / 金融機関勤務</small></div>
+            </div>
+            <dl>
+              <dt>年収帯</dt><dd>1,100万円台</dd>
+              <dt>家族構成</dt><dd>既婚・子ども2人</dd>
+              <dt>購入時期</dt><dd>2020年</dd>
+              <dt>物件数</dt><dd>区分2件</dd>
+              <dt>エリア</dt><dd>東京都</dd>
+              <dt>自己資金</dt><dd>約50万円</dd>
+              <dt>目的</dt><dd>税金面の見直し</dd>
+            </dl>
+          </aside>
+          <div class="story">
+            <h3><span class="lead-line">税金面でどんな影響があったのかをリアルに見せる。</span></h3>
+            <div class="fact-strip">
+              <div class="fact"><span>確定申告</span><strong>実施</strong></div>
+              <div class="fact"><span>還付金</span><strong>42万円</strong></div>
+              <div class="fact"><span>年収帯</span><strong>1,100万円台</strong></div>
+            </div>
+            <p class="comment">
+              「節税できる」と聞くだけでは半信半疑だったが、年収帯と還付金額が見えると、自分の場合も確認してみたくなった。
+            </p>
+          </div>
+          <aside class="side-card">
+            <h4>注意したい表現</h4>
+            <p class="side-note">
+              税金面は個人差が大きいため、「必ず節税」ではなく、オーナーごとの実績・条件として表現する。
+            </p>
+          </aside>
+        </div>
+      </article>
+
+      <article class="book-page">
+        <div class="file-tab">File 04</div>
+        <div class="big-badge">家族への<strong>備え</strong>にも</div>
+        <div class="book-content">
+          <aside class="profile">
+            <div class="avatar-row">
+              <div class="avatar">D</div>
+              <div class="owner-name">Dさん<small>30代 / 商社勤務</small></div>
+            </div>
+            <dl>
+              <dt>年収帯</dt><dd>950万円台</dd>
+              <dt>家族構成</dt><dd>既婚・子ども1人</dd>
+              <dt>購入時期</dt><dd>2022年</dd>
+              <dt>物件数</dt><dd>区分1件</dd>
+              <dt>エリア</dt><dd>神奈川県</dd>
+              <dt>自己資金</dt><dd>約30万円</dd>
+              <dt>目的</dt><dd>家族への備え</dd>
+            </dl>
+          </aside>
+          <div class="story">
+            <h3><span class="lead-line">資産形成だけでなく、団信で保険代わりの安心感。</span></h3>
+            <div class="fact-strip">
+              <div class="fact"><span>団信</span><strong>加入</strong></div>
+              <div class="fact"><span>目的</span><strong>家族の備え</strong></div>
+              <div class="fact"><span>見直し</span><strong>保険設計</strong></div>
+            </div>
+            <p class="comment">
+              万が一のときに家族を困らせたくない。資産形成と保険代わりの役割を一緒に考えられた点が大きかった。
+            </p>
+          </div>
+          <aside class="side-card">
+            <h4>伝えるベネフィット</h4>
+            <p class="side-note">
+              家族を守りたいYouTube視聴者に対し、不動産投資を「お金を増やす」だけでなく「備える」選択肢として見せる。
+            </p>
+          </aside>
+        </div>
+      </article>
+
+      <article class="book-page">
+        <div class="file-tab">File 05</div>
+        <div class="big-badge">自己資金<strong>10万円台</strong>から</div>
+        <div class="book-content">
+          <aside class="profile">
+            <div class="avatar-row">
+              <div class="avatar">E</div>
+              <div class="owner-name">Eさん<small>20代 / 大手企業勤務</small></div>
+            </div>
+            <dl>
+              <dt>年収帯</dt><dd>700万円台</dd>
+              <dt>家族構成</dt><dd>独身</dd>
+              <dt>購入時期</dt><dd>2023年</dd>
+              <dt>物件数</dt><dd>区分1件</dd>
+              <dt>エリア</dt><dd>東京都</dd>
+              <dt>自己資金</dt><dd>10万円台</dd>
+              <dt>目的</dt><dd>早めの資産形成</dd>
+            </dl>
+          </aside>
+          <div class="story">
+            <h3><span class="lead-line">不動産投資はお金持ちだけのもの、という先入観を崩す。</span></h3>
+            <div class="fact-strip">
+              <div class="fact"><span>開始時自己資金</span><strong>10万円台</strong></div>
+              <div class="fact"><span>活用したもの</span><strong>会社員の信用</strong></div>
+              <div class="fact"><span>併用</span><strong>NISA</strong></div>
+            </div>
+            <p class="comment">
+              まとまった資金が必要だと思っていた。少額から始められる事例を見て、自分にも検討余地があると感じた。
+            </p>
+          </div>
+          <aside class="side-card">
+            <h4>入口の役割</h4>
+            <p class="side-note">
+              「自分には無理そう」を崩し、LINE登録後の診断・資料請求へつなげる導入ページに向いている。
+            </p>
+          </aside>
+        </div>
+      </article>
+
+      <div class="note-box">
+        表示している数値・属性はデザイン確認用の仮データです。実制作時は、実在オーナーの確認済みデータ、法務・表現チェック、
+        税務表現の注記を入れて制作してください。
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    RENOSYリアル収支ファクトブック企画イメージ / LINE登録特典ページ案
+  </footer>
+</body>
+</html>
